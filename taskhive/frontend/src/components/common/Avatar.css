@@ -1,0 +1,180 @@
+/* Avatar Component */
+.avatar-component {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  overflow: visible;
+  flex-shrink: 0;
+  user-select: none;
+}
+
+.avatar-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+.avatar-initials {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  color: #ffffff;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+/* Sizes */
+.avatar-xs {
+  width: 24px;
+  height: 24px;
+  font-size: 0.625rem;
+}
+
+.avatar-sm {
+  width: 32px;
+  height: 32px;
+  font-size: 0.75rem;
+}
+
+.avatar-md {
+  width: 40px;
+  height: 40px;
+  font-size: 0.875rem;
+}
+
+.avatar-lg {
+  width: 48px;
+  height: 48px;
+  font-size: 1rem;
+}
+
+.avatar-xl {
+  width: 64px;
+  height: 64px;
+  font-size: 1.25rem;
+}
+
+.avatar-2xl {
+  width: 96px;
+  height: 96px;
+  font-size: 1.75rem;
+}
+
+/* Border */
+.avatar-bordered {
+  border: 2px solid var(--bg-primary, #040404);
+  box-shadow: 0 0 0 1px var(--border-primary, rgba(244, 255, 172, 0.1));
+}
+
+/* Clickable */
+.avatar-clickable {
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.avatar-clickable:hover {
+  transform: scale(1.05);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+.avatar-clickable:focus {
+  outline: 2px solid var(--accent-primary, #f4ffac);
+  outline-offset: 2px;
+}
+
+/* Status indicator */
+.avatar-status {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 25%;
+  height: 25%;
+  min-width: 8px;
+  min-height: 8px;
+  border-radius: 50%;
+  border: 2px solid var(--bg-primary, #040404);
+  box-sizing: content-box;
+}
+
+.avatar-status-online {
+  background-color: #22c55e;
+}
+
+.avatar-status-offline {
+  background-color: #6b7280;
+}
+
+.avatar-status-away {
+  background-color: #f59e0b;
+}
+
+.avatar-status-busy {
+  background-color: #ef4444;
+}
+
+/* Avatar Group */
+.avatar-group {
+  display: flex;
+  flex-direction: row-reverse;
+  justify-content: flex-end;
+}
+
+.avatar-group .avatar-component {
+  margin-left: -8px;
+  transition: transform 0.2s ease;
+}
+
+.avatar-group .avatar-component:last-child {
+  margin-left: 0;
+}
+
+.avatar-group .avatar-component:hover {
+  transform: translateY(-2px);
+  z-index: 10 !important;
+}
+
+/* Avatar Group Sizes */
+.avatar-group-xs .avatar-component {
+  margin-left: -6px;
+}
+
+.avatar-group-sm .avatar-component {
+  margin-left: -8px;
+}
+
+.avatar-group-md .avatar-component {
+  margin-left: -10px;
+}
+
+.avatar-group-lg .avatar-component {
+  margin-left: -12px;
+}
+
+/* Remaining count avatar */
+.avatar-remaining {
+  background-color: var(--bg-tertiary, #1a1a1a);
+  color: var(--text-secondary, #a0a0a0);
+}
+
+.avatar-remaining-count {
+  font-weight: 600;
+  font-size: inherit;
+}
+
+/* Dark mode adjustments (already dark by default) */
+@media (prefers-color-scheme: light) {
+  .avatar-bordered {
+    border-color: #ffffff;
+    box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.1);
+  }
+  
+  .avatar-status {
+    border-color: #ffffff;
+  }
+}

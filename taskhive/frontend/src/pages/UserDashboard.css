@@ -1,0 +1,196 @@
+.user-dashboard {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  padding: 24px;
+  gap: 24px;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+}
+
+/* Header */
+.dashboard-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+}
+
+.header-left h1 {
+  margin: 0 0 4px;
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.header-subtitle {
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+/* Completion widget */
+.completion-widget {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px 20px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-primary);
+  border-radius: 12px;
+  min-width: 180px;
+}
+
+.completion-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.completion-label {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+}
+
+.completion-value {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--accent-primary);
+}
+
+/* Stats */
+.dashboard-stats {
+  margin-bottom: 8px;
+}
+
+/* Content layout */
+.dashboard-content {
+  display: flex;
+  flex: 1;
+  gap: 24px;
+  overflow: hidden;
+}
+
+.main-section {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+
+.dashboard-tabs {
+  flex-shrink: 0;
+}
+
+.tab-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-primary);
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.calendar-wrapper,
+.chat-wrapper {
+  flex: 1;
+  overflow: auto;
+  padding: 16px;
+}
+
+.task-wrapper {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 16px;
+}
+
+/* Side section - chat (desktop only) */
+.side-section.desktop-chat {
+  width: 380px;
+  flex-shrink: 0;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-primary);
+  border-radius: 16px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Mobile chat wrapper - hidden by default, shown on mobile when chat tab active */
+.chat-wrapper.mobile-chat {
+  display: none;
+}
+
+/* Desktop: show side chat, hide mobile chat and chat tab */
+@media (min-width: 1025px) {
+  .side-section.desktop-chat {
+    display: flex;
+  }
+  
+  .chat-wrapper.mobile-chat {
+    display: none !important;
+  }
+}
+
+/* Tablet and Mobile: hide side chat, show mobile chat when tab active */
+@media (max-width: 1024px) {
+  .side-section.desktop-chat {
+    display: none !important;
+  }
+  
+  .chat-wrapper.mobile-chat {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+  }
+
+  .dashboard-content {
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 768px) {
+  .user-dashboard {
+    padding: 16px;
+    gap: 16px;
+  }
+
+  .dashboard-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+
+  .header-right {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .header-left h1 {
+    font-size: 1.5rem;
+  }
+
+  .completion-widget {
+    flex: 1;
+  }
+
+  .tab-content {
+    min-height: 400px;
+  }
+}
+
+@media (max-width: 480px) {
+  .dashboard-stats .stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

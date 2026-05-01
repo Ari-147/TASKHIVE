@@ -1,0 +1,215 @@
+/* Button Component */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 8px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-decoration: none;
+  white-space: nowrap;
+  user-select: none;
+}
+
+.btn:focus {
+  outline: 2px solid var(--accent-primary, #f4ffac);
+  outline-offset: 2px;
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Variants */
+.btn-primary {
+  background-color: var(--accent-primary, #f4ffac);
+  color: var(--bg-primary, #040404);
+}
+
+.btn-primary:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(244, 255, 172, 0.3);
+}
+
+.btn-primary:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.btn-secondary {
+  background-color: var(--bg-tertiary, #1a1a1a);
+  color: var(--text-primary, #ffffff);
+  border: 1px solid var(--border-primary, rgba(244, 255, 172, 0.1));
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background-color: var(--bg-secondary, #0d0d0d);
+  border-color: var(--border-primary, rgba(244, 255, 172, 0.2));
+}
+
+.btn-outline {
+  background-color: transparent;
+  color: var(--accent-primary, #f4ffac);
+  border: 1px solid var(--accent-primary, #f4ffac);
+}
+
+.btn-outline:hover:not(:disabled) {
+  background-color: var(--accent-primary, #f4ffac);
+  color: var(--bg-primary, #040404);
+}
+
+.btn-ghost {
+  background-color: transparent;
+  color: var(--text-secondary, #a0a0a0);
+}
+
+.btn-ghost:hover:not(:disabled) {
+  background-color: var(--bg-tertiary, #1a1a1a);
+  color: var(--text-primary, #ffffff);
+}
+
+.btn-danger {
+  background-color: #ef4444;
+  color: #ffffff;
+}
+
+.btn-danger:hover:not(:disabled) {
+  background-color: #dc2626;
+  box-shadow: 0 4px 12px rgba(239, 68, 68, 0.3);
+}
+
+.btn-success {
+  background-color: #22c55e;
+  color: #ffffff;
+}
+
+.btn-success:hover:not(:disabled) {
+  background-color: #16a34a;
+  box-shadow: 0 4px 12px rgba(34, 197, 94, 0.3);
+}
+
+.btn-warning {
+  background-color: #f59e0b;
+  color: #ffffff;
+}
+
+.btn-warning:hover:not(:disabled) {
+  background-color: #d97706;
+  box-shadow: 0 4px 12px rgba(245, 158, 11, 0.3);
+}
+
+.btn-link {
+  background-color: transparent;
+  color: var(--accent-primary, #f4ffac);
+  padding: 0;
+}
+
+.btn-link:hover:not(:disabled) {
+  text-decoration: underline;
+}
+
+/* Sizes */
+.btn-xs {
+  padding: 4px 8px;
+  font-size: 0.75rem;
+  gap: 4px;
+}
+
+.btn-sm {
+  padding: 6px 12px;
+  font-size: 0.8125rem;
+  gap: 6px;
+}
+
+.btn-md {
+  padding: 10px 20px;
+  font-size: 0.875rem;
+}
+
+.btn-lg {
+  padding: 12px 24px;
+  font-size: 1rem;
+}
+
+.btn-xl {
+  padding: 16px 32px;
+  font-size: 1.125rem;
+}
+
+/* Full Width */
+.btn-full-width {
+  width: 100%;
+}
+
+/* Icon Only */
+.btn-icon-only {
+  padding: 10px;
+  gap: 0;
+}
+
+.btn-icon-only.btn-xs {
+  padding: 4px;
+}
+
+.btn-icon-only.btn-sm {
+  padding: 6px;
+}
+
+.btn-icon-only.btn-lg {
+  padding: 12px;
+}
+
+.btn-icon-only.btn-xl {
+  padding: 16px;
+}
+
+/* Icon */
+.btn-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+}
+
+.btn-lg .btn-icon,
+.btn-xl .btn-icon {
+  width: 20px;
+  height: 20px;
+}
+
+/* Loading State */
+.btn-loading {
+  position: relative;
+  cursor: wait;
+}
+
+.btn-spinner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-spinner-svg {
+  width: 16px;
+  height: 16px;
+  animation: btnSpin 1s linear infinite;
+}
+
+.btn-loading-text {
+  opacity: 0.8;
+}
+
+@keyframes btnSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}

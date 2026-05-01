@@ -1,0 +1,154 @@
+.badge-component {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+}
+
+/* Sizes */
+.badge-size-sm {
+  padding: 2px var(--space-sm);
+  font-size: 10px;
+  border-radius: var(--radius-sm);
+}
+
+.badge-size-md {
+  padding: var(--space-xs) var(--space-md);
+  font-size: var(--font-size-xs);
+  border-radius: var(--radius-md);
+}
+
+.badge-size-lg {
+  padding: var(--space-sm) var(--space-lg);
+  font-size: var(--font-size-sm);
+  border-radius: var(--radius-lg);
+}
+
+/* Variants */
+.badge-primary {
+  background: rgba(244, 255, 172, 0.15);
+  color: var(--accent-primary);
+  border: 1px solid rgba(244, 255, 172, 0.3);
+}
+
+.badge-success {
+  background: rgba(0, 255, 148, 0.15);
+  color: var(--success);
+  border: 1px solid rgba(0, 255, 148, 0.3);
+}
+
+.badge-warning {
+  background: rgba(255, 184, 0, 0.15);
+  color: var(--warning);
+  border: 1px solid rgba(255, 184, 0, 0.3);
+}
+
+.badge-danger {
+  background: rgba(255, 68, 68, 0.15);
+  color: var(--danger);
+  border: 1px solid rgba(255, 68, 68, 0.3);
+}
+
+.badge-info {
+  background: rgba(100, 181, 246, 0.15);
+  color: #64b5f6;
+  border: 1px solid rgba(100, 181, 246, 0.3);
+}
+
+.badge-secondary {
+  background: var(--bg-tertiary);
+  color: var(--text-secondary);
+  border: 1px solid var(--border-color);
+}
+
+/* Outline Variants */
+.badge-outline {
+  background: transparent;
+}
+
+.badge-outline.badge-primary {
+  border-color: var(--accent-primary);
+}
+
+.badge-outline.badge-success {
+  border-color: var(--success);
+}
+
+.badge-outline.badge-warning {
+  border-color: var(--warning);
+}
+
+.badge-outline.badge-danger {
+  border-color: var(--danger);
+}
+
+.badge-outline.badge-info {
+  border-color: #64b5f6;
+}
+
+/* Rounded */
+.badge-rounded {
+  border-radius: 100px;
+}
+
+/* Dot Indicator */
+.badge-dot {
+  padding-left: var(--space-sm);
+}
+
+.badge-dot-indicator {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  animation: dotPulse 2s ease-in-out infinite;
+}
+
+@keyframes dotPulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.5;
+    transform: scale(0.8);
+  }
+}
+
+/* Count Badge */
+.count-badge {
+  min-width: 20px;
+  height: 20px;
+  padding: 0 var(--space-xs);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+}
+
+/* Badge with Icon */
+.badge-component svg {
+  width: 12px;
+  height: 12px;
+}
+
+/* Interactive Badge */
+.badge-interactive {
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.badge-interactive:hover {
+  filter: brightness(1.1);
+  transform: translateY(-1px);
+}
+
+/* Badge Group */
+.badge-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+}

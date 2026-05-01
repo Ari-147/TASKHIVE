@@ -1,0 +1,269 @@
+.welcome-tour {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+}
+
+/* Overlay */
+.tour-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.75);
+  animation: overlayFadeIn 0.3s ease-out;
+}
+
+@keyframes overlayFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Spotlight */
+.tour-spotlight {
+  position: absolute;
+  border-radius: 8px;
+  box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.75);
+  transition: all 0.3s ease-out;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.tour-spotlight::before {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border: 2px solid var(--accent-primary, #f4ffac);
+  border-radius: 12px;
+  animation: spotlightPulse 2s infinite;
+}
+
+@keyframes spotlightPulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.5;
+    transform: scale(1.02);
+  }
+}
+
+/* Tooltip */
+.tour-tooltip {
+  position: absolute;
+  width: 320px;
+  background: var(--bg-secondary, #0a0a0a);
+  border: 1px solid var(--border-primary, #1a1a1a);
+  border-radius: 16px;
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.4);
+  z-index: 2;
+  animation: tooltipSlideIn 0.3s ease-out;
+}
+
+@keyframes tooltipSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Tooltip arrow */
+.tour-tooltip::before {
+  content: '';
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  background: var(--bg-secondary, #0a0a0a);
+  border: 1px solid var(--border-primary, #1a1a1a);
+  transform: rotate(45deg);
+}
+
+.tour-tooltip-top::before {
+  bottom: -7px;
+  left: 50%;
+  margin-left: -6px;
+  border-top: none;
+  border-left: none;
+}
+
+.tour-tooltip-bottom::before {
+  top: -7px;
+  left: 50%;
+  margin-left: -6px;
+  border-bottom: none;
+  border-right: none;
+}
+
+.tour-tooltip-left::before {
+  right: -7px;
+  top: 50%;
+  margin-top: -6px;
+  border-bottom: none;
+  border-left: none;
+}
+
+.tour-tooltip-right::before {
+  left: -7px;
+  top: 50%;
+  margin-top: -6px;
+  border-top: none;
+  border-right: none;
+}
+
+/* Header */
+.tour-tooltip-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 20px 20px 0;
+}
+
+.tour-step-icon {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-tertiary, #1a1a1a);
+  border-radius: 10px;
+  font-size: 1.25rem;
+  flex-shrink: 0;
+}
+
+.tour-step-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.tour-step-count {
+  font-size: 0.6875rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--accent-primary, #f4ffac);
+}
+
+.tour-step-title {
+  margin: 4px 0 0;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text-primary, #ffffff);
+}
+
+.tour-close {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  background: transparent;
+  border: none;
+  border-radius: 8px;
+  color: var(--text-tertiary, #666666);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.tour-close:hover {
+  background: var(--bg-tertiary, #1a1a1a);
+  color: var(--text-primary, #ffffff);
+}
+
+/* Content */
+.tour-tooltip-content {
+  padding: 16px 20px;
+}
+
+.tour-tooltip-content p {
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.6;
+  color: var(--text-secondary, #a0a0a0);
+}
+
+.tour-step-image {
+  width: 100%;
+  margin-top: 12px;
+  border-radius: 8px;
+}
+
+/* Progress */
+.tour-progress {
+  padding: 0 20px;
+}
+
+/* Step dots */
+.tour-steps {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 20px;
+}
+
+.tour-step-dot {
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  background: var(--bg-tertiary, #1a1a1a);
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.tour-step-dot:hover {
+  background: var(--border-secondary, #2a2a2a);
+}
+
+.tour-step-dot.active {
+  width: 24px;
+  background: var(--accent-primary, #f4ffac);
+  border-radius: 4px;
+}
+
+.tour-step-dot.completed {
+  background: var(--accent-primary, #f4ffac);
+  opacity: 0.5;
+}
+
+/* Actions */
+.tour-tooltip-actions {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 20px 20px;
+  border-top: 1px solid var(--border-primary, #1a1a1a);
+}
+
+.tour-tooltip-actions .btn:only-child {
+  margin-left: auto;
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+  .tour-tooltip {
+    width: calc(100vw - 32px);
+    left: 16px !important;
+    right: 16px;
+  }
+
+  .tour-tooltip::before {
+    display: none;
+  }
+
+  .tour-tooltip-header {
+    padding: 16px 16px 0;
+  }
+
+  .tour-tooltip-content {
+    padding: 12px 16px;
+  }
+
+  .tour-tooltip-actions {
+    padding: 12px 16px 16px;
+  }
+}
