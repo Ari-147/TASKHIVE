@@ -1,0 +1,137 @@
+.typing-indicator {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  animation: typingFadeIn 0.2s ease-out;
+}
+
+@keyframes typingFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Avatars */
+.typing-avatars {
+  display: flex;
+}
+
+.typing-avatar {
+  border: 2px solid var(--bg-secondary, #0a0a0a);
+}
+
+.typing-avatar:not(:first-child) {
+  margin-left: -8px;
+}
+
+/* Content */
+.typing-content {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Dots animation */
+.typing-dots {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 12px;
+  background: var(--bg-tertiary, #1a1a1a);
+  border-radius: 16px;
+}
+
+.typing-dot {
+  width: 6px;
+  height: 6px;
+  background: var(--text-tertiary, #666666);
+  border-radius: 50%;
+  animation: typingBounce 1.4s infinite ease-in-out both;
+}
+
+.typing-dot:nth-child(1) {
+  animation-delay: -0.32s;
+}
+
+.typing-dot:nth-child(2) {
+  animation-delay: -0.16s;
+}
+
+.typing-dot:nth-child(3) {
+  animation-delay: 0s;
+}
+
+@keyframes typingBounce {
+  0%, 80%, 100% {
+    transform: scale(0.8);
+    opacity: 0.5;
+  }
+  40% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* Typing text */
+.typing-text {
+  font-size: 0.75rem;
+  color: var(--text-tertiary, #666666);
+  font-style: italic;
+}
+
+/* Simple version */
+.typing-indicator-simple {
+  padding: 4px 0;
+}
+
+.typing-indicator-simple .typing-dots {
+  padding: 6px 10px;
+}
+
+.typing-indicator-simple .typing-dot {
+  width: 5px;
+  height: 5px;
+}
+
+/* Inline variant (for use inside message bubble) */
+.typing-indicator-inline {
+  display: inline-flex;
+  padding: 0;
+}
+
+.typing-indicator-inline .typing-dots {
+  padding: 4px 8px;
+  background: transparent;
+}
+
+.typing-indicator-inline .typing-dot {
+  width: 4px;
+  height: 4px;
+}
+
+/* Dark background variant */
+.typing-indicator-dark .typing-dots {
+  background: var(--bg-secondary, #0a0a0a);
+}
+
+/* Light/accent variant */
+.typing-indicator-accent .typing-dot {
+  background: var(--accent-primary, #f4ffac);
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+  .typing-text {
+    display: none;
+  }
+
+  .typing-indicator {
+    padding: 4px 8px;
+  }
+}

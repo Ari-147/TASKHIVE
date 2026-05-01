@@ -1,0 +1,225 @@
+.task-modal .modal-content {
+  padding: 0;
+}
+
+.task-modal-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 24px;
+}
+
+/* Fields */
+.task-modal-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.task-modal-label {
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--text-secondary, #a0a0a0);
+}
+
+/* Textarea */
+.task-modal-textarea {
+  width: 100%;
+  padding: 12px;
+  background: var(--bg-tertiary, #1a1a1a);
+  border: 1px solid var(--border-primary, #1a1a1a);
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 0.875rem;
+  color: var(--text-primary, #ffffff);
+  resize: vertical;
+  transition: all 0.2s ease;
+}
+
+.task-modal-textarea:focus {
+  outline: none;
+  border-color: var(--accent-primary, #f4ffac);
+  box-shadow: 0 0 0 3px rgba(244, 255, 172, 0.1);
+}
+
+.task-modal-textarea.disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.task-modal-textarea::placeholder {
+  color: var(--text-tertiary, #666666);
+}
+
+/* Row layout */
+.task-modal-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+/* Dropdown trigger */
+.task-modal-dropdown-trigger {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  background: var(--bg-tertiary, #1a1a1a);
+  border: 1px solid var(--border-primary, #1a1a1a);
+  border-radius: 8px;
+  font-size: 0.875rem;
+  color: var(--text-primary, #ffffff);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  width: 100%;
+  text-align: left;
+}
+
+.task-modal-dropdown-trigger:hover {
+  border-color: var(--border-secondary, #2a2a2a);
+}
+
+.task-modal-dropdown-trigger svg {
+  margin-left: auto;
+  color: var(--text-tertiary, #666666);
+}
+
+/* Priority dot */
+.priority-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+/* Display styles (view mode) */
+.task-modal-priority-display {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.875rem;
+  color: var(--text-primary, #ffffff);
+}
+
+.task-modal-assignee-display {
+  font-size: 0.875rem;
+  color: var(--text-primary, #ffffff);
+}
+
+/* Tags */
+.task-modal-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 10px 12px;
+  background: var(--bg-tertiary, #1a1a1a);
+  border: 1px solid var(--border-primary, #1a1a1a);
+  border-radius: 8px;
+  min-height: 44px;
+}
+
+.task-modal-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 8px;
+  background: var(--bg-secondary, #0a0a0a);
+  border: 1px solid var(--border-primary, #1a1a1a);
+  border-radius: 4px;
+  font-size: 0.75rem;
+  color: var(--text-primary, #ffffff);
+}
+
+.task-modal-tag button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  background: transparent;
+  border: none;
+  color: var(--text-tertiary, #666666);
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.task-modal-tag button:hover {
+  color: #ef4444;
+}
+
+.task-modal-tag-input {
+  flex: 1;
+  min-width: 80px;
+  padding: 4px;
+  background: transparent;
+  border: none;
+  font-size: 0.75rem;
+  color: var(--text-primary, #ffffff);
+}
+
+.task-modal-tag-input:focus {
+  outline: none;
+}
+
+.task-modal-tag-input::placeholder {
+  color: var(--text-tertiary, #666666);
+}
+
+/* Metadata */
+.task-modal-metadata {
+  display: flex;
+  gap: 24px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border-primary, #1a1a1a);
+}
+
+.metadata-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.metadata-label {
+  font-size: 0.6875rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-tertiary, #666666);
+}
+
+.metadata-value {
+  font-size: 0.8125rem;
+  color: var(--text-secondary, #a0a0a0);
+}
+
+/* Actions */
+.task-modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border-primary, #1a1a1a);
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+  .task-modal-form {
+    padding: 16px;
+  }
+
+  .task-modal-row {
+    grid-template-columns: 1fr;
+  }
+
+  .task-modal-metadata {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .task-modal-actions {
+    flex-direction: column-reverse;
+  }
+
+  .task-modal-actions .btn {
+    width: 100%;
+  }
+}
